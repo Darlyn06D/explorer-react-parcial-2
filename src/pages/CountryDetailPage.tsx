@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { Badge } from "../components/atoms/Badge";
 import { Flag } from "../components/atoms/Flag";
-import { useCountry } from "../hooks/useCountry";
+import { useCountriesContext } from "../context/useCountriesContext";
 
 function formatNumber(value: number): string {
   return new Intl.NumberFormat("es-SV").format(value);
@@ -9,7 +9,15 @@ function formatNumber(value: number): string {
 
 export function CountryDetailPage() {
   const { code } = useParams<{ code: string }>();
-  const { country, isLoading, error } = useCountry(code?.toUpperCase());
+  const { countries, isLoading, error } = useCountriesContext();
+  const normalizedCode = code?.toUpperCase();
+  const country =
+    countries.find((item) => item.code.toUpperCase() === normalizedCode) ?? null;
+  const detailError =
+    error ??
+    (!isLoading && normalizedCode && !country
+      ? "No se encontró el país solicitado."
+      : null);
 
   return (
     <main className="detail-page container">
@@ -24,10 +32,10 @@ export function CountryDetailPage() {
         </div>
       )}
 
-      {error && (
+      {detailError && (
         <div className="state-panel error-panel" role="alert">
           <h1>No encontramos ese país</h1>
-          <p>{error}</p>
+          <p>{detailError}</p>
           <Link className="button-link" to="/">Regresar al listado</Link>
         </div>
       )}

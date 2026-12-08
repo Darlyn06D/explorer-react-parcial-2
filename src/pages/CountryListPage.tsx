@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
 import { CountryGrid } from "../components/organisms/CountryGrid";
 import { Header } from "../components/organisms/Header";
-import { useCountries } from "../hooks/useCountries";
+import { useCountriesContext } from "../context/useCountriesContext";
 
 export function CountryListPage() {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
-  const { countries, isLoading, error, reload } = useCountries();
+  const { countries, isLoading, error, reload } = useCountriesContext();
 
   const filteredCountries = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("es");
